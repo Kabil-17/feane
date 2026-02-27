@@ -11,7 +11,7 @@ import Menu from './Menu'
 import About from './About'
 import BookTable from "./BookTable"
 import { useState } from "react"
-
+import Autoplay from "embla-carousel-autoplay"
 
 
 function Home() {
@@ -23,7 +23,16 @@ function Home() {
                       transition-transform duration-500 ease-in-out 
                       `}>
         <section className="text-white flex lg:mx-50 md:mx-10 mx-4 min-h-[calc(100vh-80px)]">
-          <Carousel className="w-[62%] h-170 mt-10 lg:mt-24 sm:w-full">
+          <Carousel className="w-[62%] h-[90vh] mt-10 lg:mt-24 sm:w-full"
+          
+
+
+      plugins={[
+        Autoplay({
+          delay: 2000,
+        }),
+      ]}>
+  
             <CarouselContent className="h-auto">
               <CarouselItem>
                 <h1 className="text-6xl font-dancing mb-6">Fast Food Restaurent</h1>
@@ -41,8 +50,10 @@ function Home() {
                 <Button className="bg-amber-300 hover:bg-amber-600 text-md rounded-4xl h-11 w-45 mt-4">Order Now</Button>
               </CarouselItem>
             </CarouselContent>
-            <CarouselPrevious className="p-5 text-black left-2" />
+            <div className="bottom-10">
+              <CarouselPrevious className="p-5 text-black left-2" />
             <CarouselNext className="p-5 text-black right-2" />
+            </div>
           </Carousel>
         </section>
       </div>
