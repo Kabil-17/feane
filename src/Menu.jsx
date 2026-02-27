@@ -1,4 +1,5 @@
 import { useState,useEffect } from 'react';
+import { menu } from './data/menu'
 import {
   Card,
   CardAction,
@@ -29,8 +30,8 @@ function Menu() {
 
   let filteredData = 
             activeCategory === "All"
-            ? cards
-            : cards.filter( item => item.category === activeCategory)            
+            ? menu
+            : menu.filter( item => item.category === activeCategory)            
 
   return (
     <>
